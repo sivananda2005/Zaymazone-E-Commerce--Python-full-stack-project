@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="product-detail-container">
+
+    <div class="product-detail-card">
+
+        <div class="product-detail-info">
+            <h1>{{ product.name }}</h1>
+
+            <p class="product-detail-price">
+                ₹ {{ product.price }}
+            </p>
+
+            <p class="product-detail-desc">
+                {{ product.description }}
+            </p>
+
+            <div class="product-meta">
+                <span>Available Stock: {{ product.stock }}</span>
+            </div>
+
+            <div class="product-actions">
+                <a href="{% url 'add_to_cart' product.id %}"
+                   class="btn primary-btn">
+                    🛒 Add to Cart
+                </a>
+
+                <a href="{% url 'products' %}"
+                   class="btn outline-btn">
+                   ← Back to Products
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

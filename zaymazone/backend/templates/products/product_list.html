@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="products-header">
+    <h2>Products</h2>
+
+    {% if role == "seller" %}
+        <a href="{% url 'add_product' %}" class="btn primary-btn">
+            ➕ Add Product
+        </a>
+    {% endif %}
+</div>
+
+{% if products %}
+<div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="product-price">₹ {{ product.price }}</p>
+
+        <p class="product-desc">
+            {{ product.description|truncatechars:80 }}
+        </p>
+
+        <a href="{% url 'product_detail' product.id %}"
+           class="btn outline-btn">
+           View Details
+        </a>
+
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <p class="empty-text">No products available.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Zaymazone</h1>
+        <p>Your modern marketplace for buying & selling products</p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'products' %}" class="btn primary-btn">Browse Products</a>
+
+            {% if user.is_authenticated and request.user.userprofile.role == "seller" %}
+                <a href="{% url 'add_product' %}" class="btn secondary-btn">Start Selling</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>🔐 Secure Authentication</h3>
+        <p>Role-based login for Sellers and Customers</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>📦 Product Management</h3>
+        <p>Add, edit, filter and manage products easily</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🛒 Order Tracking</h3>
+        <p>Seamless checkout & order history</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>⚡ MongoDB Powered</h3>
+        <p>Fast, scalable NoSQL backend</p>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Start Your E-Commerce Journey Today</h2>
+    <p>Buy smarter. Sell faster. Grow with Zaymazone.</p>
+</section>
+
+{% endblock %}
